@@ -1,0 +1,37 @@
+[env]
+EXAMPLE_VAR = "hi_mise"
+
+[doctor.checks.entorno]
+description = "check environment variable"
+run = 'test "$EXAMPLE_VAR" = "hi_mise"'
+
+# example fail
+[doctor.checks.missing_file]
+description = "searches for a file that doesn't exist"
+run = "test -f example_file.txt"
+hint = "run `touch example_file.txt` to fix this error"
+
+# example bloqued
+[doctor.checks.dependent_step]
+description = "run only if the file exists"
+depends = ["missing_file"]
+run = "echo 'this won't run yet'"
+
+# example for os windows
+[doctor.checks.windows_only]
+description = "check the windows tool"
+os = "windows"
+run = "where cmd"
+
+# example rate limit
+[doctor.checks.too_slow]
+description = "simulates a frozen process"
+run = "sleep 3"
+timeout = "500ms"
+
+[doctor.checks.openssl]
+description = "OpenSSL development files are discoverable"
+run = "Run `mise bootstrap packages apply` to install the declared build dependencies"
+timeout = "5s"
+os = ["linux", "macos"]
+
