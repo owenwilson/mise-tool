@@ -23,6 +23,42 @@ echo "eval \"\$(/home/user/.local/bin/mise activate bash)\"" >> ~/.bashrc
 mise: run `mise doctor` to verify this is set up correctly
 ```
 
+## RUN
+
+- example
+
+```sh
+[tools]
+node = "24"
+
+[env]
+NODE_ENV = "development"
+```
+
+```sh
+mise exec -- node -p process.env.NODE_ENV
+```
+
+- run tasks
+
+```sh
+mise run hello
+```
+
+## check what mise selected
+
+```sh
+mise config ls
+```
+
+```sh
+mise ls --current
+```
+
+```sh
+mise tasks ls
+```
+
 ## references
 
 -  dev tools, env vars, and tasks in on CLI [mise](https://mise.jdx.dev/)
