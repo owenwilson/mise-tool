@@ -164,6 +164,11 @@ mise exec -- test -f exampe_file.txt
 - run: mise install
 - run: mise doctor project
 
+## examples
+
+- check out [mise node project](./node-app/README.md)
+- check out [mise python project](./python-app/README.md)
+
 ## references
 
 -  dev tools, env vars, and tasks in on CLI [mise](https://mise.jdx.dev/)
