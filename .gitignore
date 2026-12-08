@@ -1,0 +1,14 @@
+.venv/
+__pycaoche__/
+*.py[cod]
+
+# secrets
+.env
+.env.*
+*.pem
+*.key
+
+# dbs
+*.db
+*.sqlite3
+
