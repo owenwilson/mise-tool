@@ -5,3 +5,16 @@ python = "3.11"
 _.file = ".env"
 _.python.venv = { path = ".venv", create = true }
 
+[tasks.dev]
+description = "run flask development"
+# run = "flask run --debug"
+run = "gunicorn --reload app:app"
+
+[tasks.prod]
+description = "run flask with gunicorn for production"
+#run = "gunicorn --workers 4 --bind 0.0.0.0:5000 --certfile=cert.pem --keyfile=key.pem app:app"
+run = "gunicorn app:app"
+
+[settings]
+lockfile = true
+
