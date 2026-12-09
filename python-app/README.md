@@ -18,7 +18,8 @@ _.python.venv = { path = ".venv", create = true }
 
 ```sh
 mise trust
-mise install
+mise install --locked
+mise lock --platform linux-x64
 ```
 
 ## python pip
@@ -97,4 +98,5 @@ podman exec -it mysql-test-dev /bin/bash
 - officila documentation [flask python](https://flask.palletsprojects.com/en/stable/)
 - check out [flask ssl self-signed](https://medium.com/@vaklinov81/how-to-create-a-development-tls-certificate-for-your-flask-app-1e19ff860dc0)
 - check out [python flask](https://www.socketxp.com/iot/remote-access-python-flask-app-from-internet/)
+- check out [mise lock](https://mise.jdx.dev/dev-tools/mise-lock.html#lockfile-mise-lock)
 
