@@ -1,0 +1,7 @@
+*.sh
+*.md
+Dockerfile
+*.yml
+__pycache__
+.venv
+
